@@ -6,6 +6,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {MockERC20} from "./mocks/MockERC20.sol";
 import {MockERC4626Vault} from "./mocks/MockERC4626Vault.sol";
 import {ERC4626Adapter} from "../src/adapters/ERC4626Adapter.sol";
+import {IERC4626} from "../src/interfaces/IERC4626.sol";
 
 contract ERC4626AdapterTest is Test {
     uint256 internal constant STARTING_ASSETS = 1_000 ether;
@@ -20,7 +21,9 @@ contract ERC4626AdapterTest is Test {
     function setUp() public {
         asset = new MockERC20();
         vault = new MockERC4626Vault(IERC20(address(asset)));
-        adapter = new ERC4626Adapter(vault);
+        adapter = new ERC4626Adapter(
+    IERC4626(address(vault))
+);
         asset.mint(alice, STARTING_ASSETS);
         vm.prank(alice);
         asset.approve(address(adapter), type(uint256).max);

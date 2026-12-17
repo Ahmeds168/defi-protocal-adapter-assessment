@@ -37,6 +37,36 @@ contract ERC4626Adapter is ReentrancyGuard {
         // TODO(candidate): call vault.deposit(assets, receiver).
         // TODO(candidate): clear any residual vault allowance.
         // TODO(candidate): emit AdapterDeposit and return shares.
+        
+
+
+ require(assets != 0, "Assets cannot be zero");
+
+    require(receiver != address(0), "Invalid receiver");
+
+    asset.safeTransferFrom(
+        msg.sender,
+        address(this),
+        assets
+    );
+
+    asset.forceApprove(address(vault), assets);
+
+    shares = vault.deposit(assets, receiver);
+
+    emit AdapterDeposit(
+        msg.sender,
+        receiver,
+        assets,
+        shares
+    );
+
+    return shares;
+
+
+
+
+
         assets; receiver;
         revert("TODO: implement deposit");
     }
